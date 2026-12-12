@@ -125,6 +125,13 @@ dialog video{width:min(96vw,1200px);height:min(80vh,900px);object-fit:contain;ba
 .bar p span{display:block;font:13px var(--sans);color:var(--mute)}
 .ib{width:44px;height:44px;border-radius:50%;border:1px solid #3a3532;background:none;color:var(--ink);font-size:16px;cursor:pointer}
 .ib:hover{border-color:var(--ink)}
+.pill.ic{gap:8px}.pill svg{width:18px;height:18px}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:30;display:flex;gap:8px}
+.fab a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--bg);font:500 15px var(--sans);text-decoration:none;box-shadow:0 10px 30px -10px #000}
+.fab a.wa{background:#25d366;color:#08260f}
+.fab svg{width:20px;height:20px}
+@media(max-width:520px){.fab span{display:none}.fab a{padding:0;width:52px;justify-content:center}}
+footer{padding-bottom:88px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card video,.screen video{display:none}*{transition:none!important}}
 </style>
 </head>
@@ -173,12 +180,13 @@ dialog video{width:min(96vw,1200px);height:min(80vh,900px);object-fit:contain;ba
 <section class="band end" id="contact"><div class="wrap">
 <h2>Let's make your <i>next series.</i></h2>
 <p>Send your script, episode count and deadline. I'll reply with an approach, a timeline and a quote.</p>
-<div class="cta"><a class="pill solid" href="mailto:mohit2004c@gmail.com" id="mail">Email me</a><button class="pill" type="button" id="copy">Copy email</button><a class="pill" href="#work">See the work again</a></div>
-<div class="ways"><div><small>Email</small><span id="mailTxt">mohit2004c@gmail.com</span></div><div><small>Phone</small><span><a href="tel:8493990639" style="text-decoration:none">8493990639</a></span></div><div><small>Send with your brief</small><span>Script, episode count, deadline</span></div></div>
+<div class="cta"><a class="pill solid ic" href="https://wa.me/918493990639?text=Hi%20Mohit%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." id="wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .78.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.64.8-.79.97-.14.16-.29.18-.54.06a6.7 6.7 0 0 1-3.3-2.9c-.25-.43.25-.4.71-1.33.08-.16.04-.3-.02-.42l-.76-1.83c-.2-.48-.4-.41-.56-.42h-.48a.92.92 0 0 0-.66.31 2.8 2.8 0 0 0-.87 2.07 4.8 4.8 0 0 0 1 2.56 11 11 0 0 0 4.2 3.72c1.57.68 2.18.74 2.97.62.48-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>WhatsApp me</a><a class="pill ic" href="tel:+918493990639" id="call"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Call me</a><a class="pill" href="mailto:mohit2004c@gmail.com" id="mail">Email me</a><button class="pill" type="button" id="copy">Copy email</button><a class="pill" href="#work">See the work again</a></div>
+<div class="ways"><div><small>Email</small><span id="mailTxt">mohit2004c@gmail.com</span></div><div><small>Phone</small><span><a href="tel:+918493990639" style="text-decoration:none">+91 84939 90639</a></span></div><div><small>Send with your brief</small><span>Script, episode count, deadline</span></div></div>
 </div></section>
 </main>
 <footer><span>© 2026 Mohit Choudhary · AI films</span><span>Micro dramas · Series · Brand films</span></footer>
 
+<div class="fab" aria-label="Quick contact"><a href="https://wa.me/918493990639?text=Hi%20Mohit%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." class="wa" target="_blank" rel="noopener" aria-label="Message on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .78.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.64.8-.79.97-.14.16-.29.18-.54.06a6.7 6.7 0 0 1-3.3-2.9c-.25-.43.25-.4.71-1.33.08-.16.04-.3-.02-.42l-.76-1.83c-.2-.48-.4-.41-.56-.42h-.48a.92.92 0 0 0-.66.31 2.8 2.8 0 0 0-.87 2.07 4.8 4.8 0 0 0 1 2.56 11 11 0 0 0 4.2 3.72c1.57.68 2.18.74 2.97.62.48-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg><span>WhatsApp</span></a><a href="tel:+918493990639" aria-label="Call Mohit"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Call</span></a></div>
 <dialog id="dlg" aria-label="Video player">
 <video id="pv" controls playsinline></video>
 <div class="bar"><p id="pt"></p><button class="ib" type="button" id="prev" aria-label="Previous">←</button><button class="ib" type="button" id="next" aria-label="Next">→</button><button class="ib" type="button" id="close" aria-label="Close">✕</button></div>
