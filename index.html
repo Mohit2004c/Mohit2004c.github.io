@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohit Choudhary — AI films</title>
+<meta name="claude:search" content="Portfolio website of Mohit Choudhary, an AI filmmaker who directs AI micro drama series and brand films. Dark cinematic design with elegant serif headlines, a framed showreel with running timecode, a director's index of selected work, playable clips in a full-screen player, a six-step production process and a contact section. Similar to a film director or production studio portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0b0b;--bg2:#151312;--ink:#efeae3;--mute:#a79f95;--dim:#6f6861;--line:#262321;--red:#e3283f;--serif:"Instrument Serif",Georgia,serif;--sans:"Geist",system-ui,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h2{font:400 clamp(36px,5vw,52px)/1.05 var(--serif);margin:0;letter-spacing:-.3px}
+h2 i{color:var(--mute)}
+.kick{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(24px,3vw,40px)}
+.kick p{margin:0;color:var(--mute);max-width:46ch}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgb(12 11 11/.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding-inline:max(5vw,16px)}
+header .wrap{max-width:none}
+.logo{font:italic 400 clamp(24px,3vw,30px)/1 var(--serif);text-decoration:none;white-space:nowrap}
+header nav{display:flex;gap:26px;font-size:14px;color:var(--mute)}
+header nav a{text-decoration:none;padding:10px 0}
+header nav a:hover{color:var(--ink)}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:999px;font:500 15px var(--sans);text-decoration:none;border:1px solid #3a3532;background:none;color:var(--ink);cursor:pointer}
+.pill.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pill:hover{border-color:var(--ink)}
+@media(max-width:820px){header nav{display:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,80px);align-items:center;padding-top:clamp(40px,6vw,88px)}
+.hero h1{font:400 clamp(46px,7.4vw,104px)/.95 var(--serif);margin:0 0 24px;letter-spacing:-.8px}
+.hero h1 i{color:var(--mute)}
+.hero p{color:#c4bcb1;max-width:46ch;margin:0 0 30px;font-size:17px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:clamp(24px,4vw,48px);flex-wrap:wrap;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.facts b{display:block;font:400 44px/1 var(--serif)}
+.facts span{color:var(--mute);font-size:14px}
+.screen{position:relative;aspect-ratio:9/15;border-radius:6px;overflow:hidden;outline:1px solid #2e2a27;outline-offset:10px;background:#000;cursor:pointer;border:0;padding:0;width:100%;color:#fff}
+.screen video{width:100%;height:100%;object-fit:cover}
+.tc{position:absolute;left:14px;right:14px;bottom:14px;display:flex;justify-content:space-between;font:500 13px/1 var(--sans);text-shadow:0 1px 4px #000;font-variant-numeric:tabular-nums}
+.tc b{color:#ff4b5c;font-weight:500}
+.screen .play{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:opacity .3s;background:rgb(0 0 0/.25)}
+.screen:hover .play,.screen:focus-visible .play{opacity:1}
+.play span{width:72px;height:72px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:22px;padding-left:4px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.screen{max-width:340px;justify-self:center}}
+
+.clients{border-block:1px solid var(--line);padding-block:22px}
+.clients .wrap{display:flex;gap:clamp(20px,5vw,64px);align-items:center;flex-wrap:wrap}
+.clients small{color:var(--dim);font-size:14px}
+.clients span{font:400 clamp(22px,2.6vw,30px)/1 var(--serif)}
+
+/* index */
+.row{display:grid;grid-template-columns:56px minmax(0,1.5fr) minmax(0,1fr) 90px 72px 64px;gap:18px;align-items:center;padding:16px 8px;border-top:1px solid var(--line);width:100%;background:none;border-left:0;border-right:0;border-bottom:0;color:var(--ink);text-align:left;font:15px var(--sans);cursor:pointer}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row:hover{background:var(--bg2)}
+.row em{font-style:normal;color:var(--dim);font-variant-numeric:tabular-nums}
+.row strong{font:400 clamp(24px,2.6vw,32px)/1.1 var(--serif);font-weight:400}
+.row span{color:var(--mute)}
+.row img{width:64px;aspect-ratio:3/4;object-fit:cover;border-radius:3px;transition:transform .3s}
+.row:hover img{transform:scale(1.08)}
+.more{margin-top:18px;color:var(--mute);font-size:15px}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr) 64px}.row em,.row .x{display:none}}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+.card{background:none;border:0;padding:0;color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.card .pic{position:relative;aspect-ratio:9/14;overflow:hidden;border-radius:6px;background:#000}
+.card img,.card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card video{opacity:0;transition:opacity .4s}
+.card.on video{opacity:1}
+.card .pic::after{content:"▶";position:absolute;right:12px;bottom:12px;width:40px;height:40px;border-radius:50%;background:rgb(12 11 11/.7);display:grid;place-items:center;font-size:13px;padding-left:2px}
+.card h3{font:400 26px/1.1 var(--serif);margin:14px 0 2px;font-weight:400}
+.card p{margin:0;color:var(--mute);font-size:14px}
+.films{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.films .card:first-child .pic{aspect-ratio:auto;height:100%;min-height:280px}
+.films .card:first-child{display:flex;flex-direction:column}
+.films .card:first-child .pic{flex:1}
+@media(max-width:860px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.films{grid-template-columns:1fr}.films .card:first-child .pic{aspect-ratio:16/9;min-height:0}}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.svc div{padding:28px 28px 28px 0;border-right:1px solid var(--line)}
+.svc div+div{padding-left:28px}
+.svc div:last-child{border-right:0}
+.svc h3{font:400 30px/1.1 var(--serif);margin:0 0 10px;font-weight:400}
+.svc p{margin:0;color:var(--mute)}
+@media(max-width:760px){.svc{grid-template-columns:1fr}.svc div,.svc div+div{padding:24px 0;border-right:0;border-bottom:1px solid var(--line)}}
+
+/* process */
+.alt{background:var(--bg2)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.steps div{background:var(--bg2);padding:26px}
+.steps b{display:block;font:400 52px/1 var(--serif);color:var(--red);margin-bottom:12px}
+.steps h3{font:500 18px/1.3 var(--sans);margin:0 0 6px}
+.steps p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* contact */
+.end h2{font-size:clamp(46px,8vw,112px);line-height:.95;margin-bottom:28px}
+.end .wrap>p{color:var(--mute);max-width:50ch;margin:0 0 30px;font-size:17px}
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:48px}
+.ways div{background:var(--bg);padding:22px}
+.ways small{display:block;color:var(--dim);font-size:14px;margin-bottom:6px}
+.ways span{font:400 24px/1.2 var(--serif);overflow-wrap:anywhere}
+@media(max-width:760px){.ways{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--dim);font-size:14px}
+
+/* player */
+dialog{border:0;padding:0;background:#000;color:var(--ink);max-width:min(96vw,1200px);max-height:94vh;width:auto;border-radius:8px;overflow:visible}
+dialog::backdrop{background:rgb(0 0 0/.88)}
+dialog video{width:min(96vw,1200px);height:min(80vh,900px);object-fit:contain;background:#000;border-radius:8px 8px 0 0}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#0c0b0b;border-radius:0 0 8px 8px}
+.bar p{margin:0 auto 0 4px;font:400 22px/1.1 var(--serif)}
+.bar p span{display:block;font:13px var(--sans);color:var(--mute)}
+.ib{width:44px;height:44px;border-radius:50%;border:1px solid #3a3532;background:none;color:var(--ink);font-size:16px;cursor:pointer}
+.ib:hover{border-color:var(--ink)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card video,.screen video{display:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="#top">Mohit Choudhary</a><nav aria-label="Main"><a href="#work">Work</a><a href="#dramas">Micro dramas</a><a href="#films">Brand films</a><a href="#process">Process</a><a href="#contact">Contact</a></nav><a class="pill" href="#contact">Start a project</a></div></header>
+
+<main id="top">
+<section class="band"><div class="wrap hero">
+<div><h1>AI micro dramas, <i>directed</i> like real cinema.</h1>
+<p>I make vertical drama series and brand films with AI, built shot by shot: shot division, previz, locked characters and locations, generation, QC and a finished edit.</p>
+<div class="cta"><button class="pill solid" type="button" id="reelBtn">Watch the reel</button><a class="pill" href="#contact">Start a project</a></div>
+<div class="facts"><div><b>50+</b><span>projects completed</span></div><div><b>6</b><span>drama genres in the reel</span></div><div><b>3</b><span>formats: 9:16, 1:1, 16:9</span></div></div></div>
+<button class="screen" type="button" id="hero" aria-label="Play Survival drama"><video src="t/04_survival_drama.mp4" poster="c/04_survival_drama.jpg" autoplay muted loop playsinline></video><span class="play"><span>▶</span></span><span class="tc"><span><b>●</b> Survival drama</span><span id="tc">00:00:04:12</span></span></button>
+</div></section>
+
+<div class="clients"><div class="wrap" style="padding-inline:max(5vw,16px);max-width:none"><small>Work made for</small><span>Pocket FM</span><span>Urban Company</span><span>Emergent</span></div></div>
+
+<section class="band" id="work"><div class="wrap">
+<div class="kick"><h2>Selected work</h2><p>Eight pieces from more than fifty completed projects. Click any title to watch it with sound.</p></div>
+<div id="idx"></div>
+<p class="more">Full project list and more episodes on request.</p>
+</div></section>
+
+<section class="band alt" id="dramas"><div class="wrap">
+<div class="kick"><h2>Micro dramas</h2><p>Vertical series across fantasy, mythology, romance, survival and thriller, with the same faces, costumes and sets held from shot to shot.</p></div>
+<div class="cards" id="dr"></div>
+</div></section>
+
+<section class="band" id="films"><div class="wrap">
+<div class="kick"><h2>Brand films <i>and ads</i></h2><p>Story-led ads and UGC-style spots, made with the same drama craft.</p></div>
+<div class="cards films" id="ad"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<div class="svc">
+<div><h3>Micro drama series</h3><p>Full episodes from your script: shot division, consistent cast and locations, generation and edit, ready for the platform.</p></div>
+<div><h3>Brand films and UGC ads</h3><p>Short story-led ads and creator-style spots in 9:16, 1:1 or 16:9.</p></div>
+<div><h3>Revisions and feedback passes</h3><p>Timestamped notes fixed shot by shot, so the episode improves without starting over.</p></div>
+</div></div></section>
+
+<section class="band alt" id="process"><div class="wrap">
+<div class="kick"><h2>How an episode <i>is made</i></h2><p>The same discipline as a live-action shoot, so the AI result looks directed, not generated.</p></div>
+<div class="steps" id="steps"></div>
+</div></section>
+
+<section class="band end" id="contact"><div class="wrap">
+<h2>Let's make your <i>next series.</i></h2>
+<p>Send your script, episode count and deadline. I'll reply with an approach, a timeline and a quote.</p>
+<div class="cta"><a class="pill solid" href="mailto:mohit2004c@gmail.com" id="mail">Email me</a><button class="pill" type="button" id="copy">Copy email</button><a class="pill" href="#work">See the work again</a></div>
+<div class="ways"><div><small>Email</small><span id="mailTxt">mohit2004c@gmail.com</span></div><div><small>Send with your brief</small><span>Script, episode count, deadline</span></div></div>
+</div></section>
+</main>
+<footer><span>© 2026 Mohit Choudhary · AI films</span><span>Micro dramas · Series · Brand films</span></footer>
+
+<dialog id="dlg" aria-label="Video player">
+<video id="pv" controls playsinline></video>
+<div class="bar"><p id="pt"></p><button class="ib" type="button" id="prev" aria-label="Previous">←</button><button class="ib" type="button" id="next" aria-label="Next">→</button><button class="ib" type="button" id="close" aria-label="Close">✕</button></div>
+</dialog>
+
+<script>
+{
+const W=[
+{k:"01_fantasy_series_pocketfm",t:"Fantasy series",c:"Pocket FM",g:"d",f:"9:16",d:"1:00"},
+{k:"02_mythological_epic",t:"Mythological epic",c:"Micro drama",g:"d",f:"9:16",d:"1:30"},
+{k:"03_romance_drama",t:"Romance drama",c:"Micro drama",g:"d",f:"9:16",d:"1:24"},
+{k:"04_survival_drama",t:"Survival drama",c:"Micro drama",g:"d",f:"9:16",d:"1:21"},
+{k:"05_dark_fantasy_thriller",t:"Dark fantasy thriller",c:"Micro drama",g:"d",f:"9:16",d:"1:00"},
+{k:"06_english_drama_series",t:"English drama series",c:"Series",g:"d",f:"1:1",d:"1:00"},
+{k:"07_urban_company_ad",t:"Urban Company",c:"Brand ad",g:"a",f:"16:9",d:"0:55"},
+{k:"08_emergent_ugc_ad",t:"Emergent",c:"UGC ad",g:"a",f:"9:16",d:"1:05"}];
+const $=id=>document.getElementById(id);
+const S=[["Script and brief","Story, characters and every location broken down before a frame is made."],["Shot division","Each scene split into shots with lens, timing, blocking and exact dialogue."],["Previz","A grey-box animatic in Blender to lock camera and staging."],["Character and set locks","Face, outfit, location and prop plates so nothing drifts between shots."],["Generation","Prompts written per pass, low-res test takes first, then final renders."],["QC and edit","Every take checked against the plan, then cut into a finished timeline."]];
+$("steps").innerHTML=S.map((s,i)=>`<div><b>${i+1}</b><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
+$("idx").innerHTML=W.map((w,i)=>`<button class="row" type="button" data-i="${i}"><em>${String(i+1).padStart(2,"0")}</em><strong>${w.t}</strong><span class="x">${w.c}</span><span class="x">${w.f}</span><span class="x">${w.d}</span><img src="c/${w.k}.jpg" alt="" loading="lazy"></button>`).join("");
+const card=w=>`<button class="card" type="button" data-i="${W.indexOf(w)}"><div class="pic"><img src="c/${w.k}.jpg" alt="${w.t}" loading="lazy"><video muted loop playsinline preload="none" data-src="t/${w.k}.mp4"></video></div><h3>${w.t}</h3><p>${w.c} · ${w.f} · ${w.d}</p></button>`;
+$("dr").innerHTML=W.filter(w=>w.g==="d").map(card).join("");
+$("ad").innerHTML=W.filter(w=>w.g==="a").map(card).join("");
+const dlg=$("dlg"),pv=$("pv");let cur=0;
+const open=i=>{cur=(i+W.length)%W.length;const w=W[cur];pv.src=`v/${w.k}.mp4`;pv.poster=`c/${w.k}.jpg`;$("pt").innerHTML=`${w.t}<span>${w.c} · ${w.f} · ${w.d}</span>`;if(!dlg.open)dlg.showModal();pv.play().catch(()=>{})};
+const shut=()=>{pv.pause();pv.removeAttribute("src");pv.load();dlg.close()};
+document.querySelectorAll("[data-i]").forEach(b=>b.addEventListener("click",()=>open(+b.dataset.i)));
+$("hero").addEventListener("click",()=>open(3));
+$("reelBtn").addEventListener("click",()=>open(0));
+$("prev").addEventListener("click",()=>open(cur-1));
+$("next").addEventListener("click",()=>open(cur+1));
+$("close").addEventListener("click",shut);
+dlg.addEventListener("cancel",e=>{e.preventDefault();shut()});
+dlg.addEventListener("click",e=>{if(e.target===dlg)shut()});
+pv.addEventListener("ended",()=>open(cur+1));
+document.addEventListener("keydown",e=>{if(!dlg.open)return;if(e.key==="ArrowRight")open(cur+1);if(e.key==="ArrowLeft")open(cur-1)});
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.querySelectorAll(".card").forEach(c=>{const v=c.querySelector("video");
+c.addEventListener("mouseenter",()=>{if(still)return;if(!v.src)v.src=v.dataset.src;v.play().then(()=>c.classList.add("on")).catch(()=>{})});
+c.addEventListener("mouseleave",()=>{v.pause();c.classList.remove("on")})});
+$("copy").addEventListener("click",async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText("mohit2004c@gmail.com");b.textContent="Copied"}catch(_){b.textContent="mohit2004c@gmail.com"}setTimeout(()=>b.textContent="Copy email",2500)});
+let fr=112;const tc=$("tc");setInterval(()=>{fr=(fr+1)%(60*24);const s=Math.floor(fr/24),f=fr%24;tc.textContent=`00:00:${String(s).padStart(2,"0")}:${String(f).padStart(2,"0")}`},1000/24);
+}
+</script>
+</body>
+</html>
