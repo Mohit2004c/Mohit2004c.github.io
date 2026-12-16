@@ -85,7 +85,12 @@ header nav a:hover{color:var(--ink)}
 .films .card:first-child .pic{aspect-ratio:auto;height:100%;min-height:280px}
 .films .card:first-child{display:flex;flex-direction:column}
 .films .card:first-child .pic{flex:1}
-@media(max-width:860px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.films{grid-template-columns:1fr}.films .card:first-child .pic{aspect-ratio:16/9;min-height:0}}
+.ads{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ads .pic{aspect-ratio:4/5}
+.ads h3{font-size:22px}
+.row.hid{display:none}
+.more .pill{margin-right:12px}
+@media(max-width:860px){.cards,.ads{grid-template-columns:repeat(2,minmax(0,1fr))}.films{grid-template-columns:1fr}.films .card:first-child .pic{aspect-ratio:16/9;min-height:0}}
 
 /* services */
 .svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
@@ -136,23 +141,23 @@ footer{padding-bottom:88px}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="logo" href="#top">Mohit Choudhary</a><nav aria-label="Main"><a href="#work">Work</a><a href="#dramas">Micro dramas</a><a href="#films">Brand films</a><a href="#process">Process</a><a href="#contact">Contact</a></nav><a class="pill" href="#contact">Start a project</a></div></header>
+<header><div class="wrap"><a class="logo" href="#top">Mohit Choudhary</a><nav aria-label="Main"><a href="#work">Work</a><a href="#dramas">Micro dramas</a><a href="#films">Ads</a><a href="#regional">Regional</a><a href="#process">Process</a><a href="#contact">Contact</a></nav><a class="pill" href="#contact">Start a project</a></div></header>
 
 <main id="top">
 <section class="band"><div class="wrap hero">
 <div><h1>AI micro dramas, <i>directed</i> like real cinema.</h1>
 <p>I make vertical drama series and brand films with AI, built shot by shot: shot division, previz, locked characters and locations, generation, QC and a finished edit.</p>
 <div class="cta"><button class="pill solid" type="button" id="reelBtn">Watch the reel</button><a class="pill" href="#contact">Start a project</a></div>
-<div class="facts"><div><b>50+</b><span>projects completed</span></div><div><b>6</b><span>drama genres in the reel</span></div><div><b>3</b><span>formats: 9:16, 1:1, 16:9</span></div></div></div>
+<div class="facts"><div><b>50+</b><span>projects completed</span></div><div><b>6</b><span>drama genres in the reel</span></div><div><b>14</b><span>new brand and regional ads</span></div><div><b>3</b><span>formats: 9:16, 1:1, 16:9</span></div></div></div>
 <button class="screen" type="button" id="hero" aria-label="Play Survival drama"><video src="t/04_survival_drama.mp4" poster="c/04_survival_drama.jpg" autoplay muted loop playsinline></video><span class="play"><span>▶</span></span><span class="tc"><span><b>●</b> Survival drama</span><span id="tc">00:00:04:12</span></span></button>
 </div></section>
 
 <div class="clients"><div class="wrap" style="padding-inline:max(5vw,16px);max-width:none"><small>Work made for</small><span>Pocket FM</span><span>Urban Company</span><span>Emergent</span></div></div>
 
 <section class="band" id="work"><div class="wrap">
-<div class="kick"><h2>Selected work</h2><p>Eight pieces from more than fifty completed projects. Click any title to watch it with sound.</p></div>
+<div class="kick"><h2>Selected work</h2><p>Twenty-two pieces from more than fifty completed projects. Click any title to watch it with sound.</p></div>
 <div id="idx"></div>
-<p class="more">Full project list and more episodes on request.</p>
+<p class="more"><button class="pill" type="button" id="allBtn">Show all 22</button> Full project list and more episodes on request.</p>
 </div></section>
 
 <section class="band alt" id="dramas"><div class="wrap">
@@ -161,8 +166,13 @@ footer{padding-bottom:88px}
 </div></section>
 
 <section class="band" id="films"><div class="wrap">
-<div class="kick"><h2>Brand films <i>and ads</i></h2><p>Story-led ads and UGC-style spots, made with the same drama craft.</p></div>
-<div class="cards films" id="ad"></div>
+<div class="kick"><h2>Brand films <i>and ads</i></h2><p>Product films, fashion, sport, 3D animation and UGC-style spots, made with the same drama craft.</p></div>
+<div class="cards ads" id="ad"></div>
+</div></section>
+
+<section class="band alt" id="regional"><div class="wrap">
+<div class="kick"><h2>Regional <i>ads</i></h2><p>Vertical spots made in Telugu, Kannada, Marathi and Tamil for audiences across India.</p></div>
+<div class="cards ads" id="rg"></div>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
@@ -202,14 +212,30 @@ const W=[
 {k:"05_dark_fantasy_thriller",t:"Dark fantasy thriller",c:"Micro drama",g:"d",f:"9:16",d:"1:00"},
 {k:"06_english_drama_series",t:"English drama series",c:"Series",g:"d",f:"1:1",d:"1:00"},
 {k:"07_urban_company_ad",t:"Urban Company",c:"Brand ad",g:"a",f:"16:9",d:"0:55"},
-{k:"08_emergent_ugc_ad",t:"Emergent",c:"UGC ad",g:"a",f:"9:16",d:"1:05"}];
+{k:"08_emergent_ugc_ad",t:"Emergent",c:"UGC ad",g:"a",f:"9:16",d:"1:05"},
+{k:"09_dewalt_mumbai_indians",t:"DeWalt × Mumbai Indians",c:"Brand ad",g:"a",f:"16:9",d:"0:28"},
+{k:"10_puma_ad",t:"PUMA",c:"Brand ad",g:"a",f:"9:16",d:"0:49"},
+{k:"11_vaseline_spec_ad",t:"Vaseline",c:"Spec ad",g:"a",f:"16:9",d:"0:27"},
+{k:"12_motion_graphics_realism",t:"Motion graphics + realism",c:"Brand ad",g:"a",f:"9:16",d:"0:23"},
+{k:"13_urban_company_film_2",t:"Urban Company II",c:"Brand ad",g:"a",f:"16:9",d:"0:49"},
+{k:"14_pssr_industrial_ad",t:"PSSR Industrial",c:"Industrial ad",g:"a",f:"16:9",d:"0:21"},
+{k:"15_house_of_masaba_fashion",t:"House of Masaba",c:"Fashion ad",g:"a",f:"16:9",d:"1:13"},
+{k:"16_bachat_app_animated",t:"Bachat app",c:"Animated ad",g:"a",f:"9:16",d:"2:30"},
+{k:"17_kgf_3d_animated",t:"KGF 3D",c:"3D animation",g:"a",f:"9:16",d:"0:51"},
+{k:"18_emergent_product_ad",t:"Emergent II",c:"Product ad",g:"a",f:"9:16",d:"0:55"},
+{k:"19_regional_telugu",t:"Telugu spot",c:"Regional ad",g:"r",f:"9:16",d:"0:48"},
+{k:"20_regional_kannada",t:"Kannada spot",c:"Regional ad",g:"r",f:"9:16",d:"0:33"},
+{k:"21_regional_marathi",t:"Marathi spot",c:"Regional ad",g:"r",f:"9:16",d:"0:20"},
+{k:"22_regional_tamil",t:"Tamil spot",c:"Regional ad",g:"r",f:"9:16",d:"0:28"}];
 const $=id=>document.getElementById(id);
 const S=[["Script and brief","Story, characters and every location broken down before a frame is made."],["Shot division","Each scene split into shots with lens, timing, blocking and exact dialogue."],["Previz","A grey-box animatic in Blender to lock camera and staging."],["Character and set locks","Face, outfit, location and prop plates so nothing drifts between shots."],["Generation","Prompts written per pass, low-res test takes first, then final renders."],["QC and edit","Every take checked against the plan, then cut into a finished timeline."]];
 $("steps").innerHTML=S.map((s,i)=>`<div><b>${i+1}</b><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
-$("idx").innerHTML=W.map((w,i)=>`<button class="row" type="button" data-i="${i}"><em>${String(i+1).padStart(2,"0")}</em><strong>${w.t}</strong><span class="x">${w.c}</span><span class="x">${w.f}</span><span class="x">${w.d}</span><img src="c/${w.k}.jpg" alt="" loading="lazy"></button>`).join("");
+$("idx").innerHTML=W.map((w,i)=>`<button class="row${i>=10?" hid":""}" type="button" data-i="${i}"><em>${String(i+1).padStart(2,"0")}</em><strong>${w.t}</strong><span class="x">${w.c}</span><span class="x">${w.f}</span><span class="x">${w.d}</span><img src="c/${w.k}.jpg" alt="" loading="lazy"></button>`).join("");
 const card=w=>`<button class="card" type="button" data-i="${W.indexOf(w)}"><div class="pic"><img src="c/${w.k}.jpg" alt="${w.t}" loading="lazy"><video muted loop playsinline preload="none" data-src="t/${w.k}.mp4"></video></div><h3>${w.t}</h3><p>${w.c} · ${w.f} · ${w.d}</p></button>`;
 $("dr").innerHTML=W.filter(w=>w.g==="d").map(card).join("");
 $("ad").innerHTML=W.filter(w=>w.g==="a").map(card).join("");
+$("rg").innerHTML=W.filter(w=>w.g==="r").map(card).join("");
+$("allBtn").addEventListener("click",e=>{document.querySelectorAll(".row.hid").forEach(r=>r.classList.remove("hid"));e.currentTarget.remove()});
 const dlg=$("dlg"),pv=$("pv");let cur=0;
 const open=i=>{cur=(i+W.length)%W.length;const w=W[cur];pv.src=`v/${w.k}.mp4`;pv.poster=`c/${w.k}.jpg`;$("pt").innerHTML=`${w.t}<span>${w.c} · ${w.f} · ${w.d}</span>`;if(!dlg.open)dlg.showModal();pv.play().catch(()=>{})};
 const shut=()=>{pv.pause();pv.removeAttribute("src");pv.load();dlg.close()};
